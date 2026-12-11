@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cổng thông tin Tuổi trẻ phường Long Trường - TP. Hồ Chí Minh</title>
+<meta name="description" content="Nền tảng số quản lý, điều hành công tác Đoàn – Hội – Đội phường Long Trường, TP. Hồ Chí Minh. Tin tức, lịch công tác, chiến dịch tình nguyện, bản đồ số Tuổi trẻ, văn bản – biểu mẫu.">
+<meta name="theme-color" content="#1D5FD1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cổng thông tin Tuổi trẻ phường Long Trường">
+<meta property="og:description" content="Nền tảng số quản lý, điều hành công tác Đoàn – Hội – Đội phường Long Trường, TP. Hồ Chí Minh.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/app.css?v=1">
+</head>
+<body>
+<a href="#main" class="sr">Bỏ qua, đến nội dung chính</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button type="button" class="ibtn menu-btn" id="menuBtn" aria-label="Mở menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="brand" href="#/">
+      <img src="assets/logo-emblems.png" alt="Huy hiệu Hội LHTN Việt Nam, Đoàn TNCS Hồ Chí Minh, Đội TNTP Hồ Chí Minh" width="125" height="48">
+      <div>
+        <div class="brand-t" id="siteName">CỔNG THÔNG TIN TUỔI TRẺ PHƯỜNG LONG TRƯỜNG - TP. HỒ CHÍ MINH</div>
+        <div class="brand-s" id="siteSlogan">Nền tảng số quản lý, điều hành công tác Đoàn – Hội – Đội phường Long Trường, TP. Hồ Chí Minh</div>
+      </div>
+    </a>
+    <div class="tools">
+      <div class="chip-box clock" aria-live="off"><span class="dot"></span><div><b id="clk">--:--:--</b><small id="clkDate"></small></div></div>
+      <button type="button" class="ibtn set" id="setBtn" aria-label="Cài đặt hiển thị" title="Cài đặt hiển thị">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <button type="button" class="chip-box user-chip" id="userChip"><span class="dot y" id="userDot"></span><div><b id="userName" style="font-size:13px">Khách xem công khai</b><small id="userRole">Chế độ xem công khai</small></div></button>
+      <button type="button" class="ibtn" id="loginBtn" aria-label="Đăng nhập hệ thống" title="Đăng nhập">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side" aria-label="Điều hướng hệ thống">
+    <div class="side-h"><span>ĐIỀU HƯỚNG HỆ THỐNG</span>
+      <button type="button" class="ibtn" id="miniBtn" style="width:30px;height:30px;border-radius:8px" aria-label="Thu gọn menu">‹</button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-card"><b id="cardTitle">TUỔI TRẺ PHƯỜNG LONG TRƯỜNG</b><span id="cardSlogan">Đoàn kết – Khát vọng – Tiên phong – Sáng tạo – Hội nhập</span></div>
+  </aside>
+  <main class="main" id="main" tabindex="-1">
+    <div class="empty">Đang tải dữ liệu…</div>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <img src="assets/logo-full.png" alt="Logo Đoàn – Hội – Đội phường Long Trường" width="176" height="96" loading="lazy">
+    <div class="foot-t">
+      <div class="a">ĐOÀN THANH NIÊN CỘNG SẢN HỒ CHÍ MINH PHƯỜNG LONG TRƯỜNG</div>
+      <div class="b">CỔNG THÔNG TIN TUỔI TRẺ PHƯỜNG LONG TRƯỜNG</div>
+      <div id="footSlogan">Nền tảng số quản lý, điều hành công tác Đoàn – Hội – Đội phường Long Trường, TP. Hồ Chí Minh.</div>
+      <div id="footContact">Số 893 Nguyễn Duy Trinh, Khu phố 13, phường Long Trường · Email: <a href="mailto:doanphuonglongtruong@gmail.com">doanphuonglongtruong@gmail.com</a></div>
+      <div>© <span id="yr">2026</span> Đoàn TNCS Hồ Chí Minh phường Long Trường. Bảo lưu mọi quyền.</div>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="fab" id="fab" aria-label="Mở Trợ lý Công tác Đoàn">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><span>Trợ lý Công tác Đoàn</span>
+</button>
+<div id="modalRoot"></div>
+
+<script src="config.js?v=2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="assets/schema.js?v=1" defer></script>
+<script src="assets/core.js?v=1" defer></script>
+<script src="assets/demo.js?v=1" defer></script>
+<script src="assets/views-public.js?v=1" defer></script>
+<script src="assets/views-internal.js?v=1" defer></script>
+<script src="assets/boot.js?v=1" defer></script>
+</body>
+</html>
